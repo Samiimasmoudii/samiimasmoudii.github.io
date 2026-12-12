@@ -56,7 +56,7 @@ export const experience: Role[] = [
     period: 'Mar 2025 — Jul 2025',
     location: 'Montreal, Canada',
     bullets: [
-      'Researched automated repair of flaky tests across 400 Maven projects (end-of-studies project, graded Excellent).',
+      'Researched automated repair of flaky tests across 400+ Maven projects (~10k experiment runs) — end-of-studies project, graded Excellent.',
       'Built ML evaluation pipelines to benchmark LLM performance on flaky-test classification and repair tasks.',
     ],
     stack: ['Python', 'Docker', 'Maven', 'LLM APIs', 'Software Testing'],

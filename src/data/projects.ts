@@ -15,12 +15,12 @@ export const projects: Project[] = [
     tech: ['Retool Workflows', 'Webhooks', 'JavaScript', 'PostgreSQL', 'REST APIs', 'Event Sourcing'],
   },
   {
-    name: 'Job-Cache — Job Search & Assisted Apply',
+    name: 'Job-Cache — Local Job-Search Assistant',
     period: '2026 — Present',
     summary:
-      'A local, fully free tool that aggregates live job postings from public ATS APIs (Greenhouse, Lever, Ashby, SmartRecruiters), ranks them against your CV, and drafts tailored cover letters and CV bullets — using Claude Code in the terminal as the AI engine, with no API keys or paid services. Assisted-apply, not auto-apply.',
-    tech: ['Python', 'SQLite', 'Claude Code', 'JavaScript'],
-    link: 'https://github.com/Samiimasmoudii/job-cache',
+      'An open-source (MIT), local-first job-search workspace for any profession. It harvests postings from public job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Workday) and free aggregators, ranks them against your CV with a score that adapts to what you save or dismiss, and drafts cover letters and form answers with whichever AI you already use — no account, no API key. Everything stays on your machine; you review and submit every application yourself.',
+    tech: ['Python', 'FastAPI', 'SQLite', 'JavaScript'],
+    link: 'https://github.com/Samiimasmoudii/job-cache-oss',
   },
   {
     name: 'EdTech Fraud Risk-Scoring System',
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     name: 'Flaky-Test Auto-Repair (Research)',
     period: 'Mar 2025 — Jul 2025',
     summary:
-      "LLM-based classification and automated repair of flaky tests, benchmarked across 400 Maven projects at Concordia's DAS Lab. Graded Excellent as an end-of-studies project.",
+      "LLM-based classification and automated repair of flaky tests, benchmarked across 400+ Maven projects (~10k runs) at Concordia's DAS Lab. Graded Excellent as an end-of-studies project.",
     tech: ['Python', 'Docker', 'Maven', 'LLM APIs'],
   },
   {

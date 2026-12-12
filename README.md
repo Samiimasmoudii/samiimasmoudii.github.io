@@ -1,7 +1,7 @@
 # Sami Masmoudi — Portfolio
 
 A single-page personal portfolio with an interactive 3D point-cloud hero.
-Dark, warm-amber, bold. Built with **Astro** + **three.js**, deployed
+Dark, warm-amber, bold. Built with **Astro** + plain WebGL, deployed
 to **GitHub Pages**.
 
 **Live:** https://samiimasmoudii.github.io
@@ -42,7 +42,7 @@ Other assets:
 ## Architecture
 
 - **Astro** static site; near-zero JS by default.
-- The point-cloud hero (`src/scripts/pointcloud.ts`, three.js) is **lazy-loaded
+- The point-cloud hero (`src/scripts/pointcloud.ts`, ~3 KB of raw WebGL, no three.js) is **lazy-loaded
   on idle** once the hero is on screen, so it never blocks first paint, and it
   pauses whenever the hero is scrolled out of view or the tab is hidden. Falls back to a CSS gradient when
   WebGL is unavailable and to a single static frame under `prefers-reduced-motion`.

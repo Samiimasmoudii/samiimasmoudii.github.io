@@ -200,7 +200,7 @@ const nameHtml = site.name
 </style>
 
 <script>
-  // Lazy-load three.js (a large dependency) on idle so it never blocks first
+  // Lazy-load the point cloud on idle so it never blocks first
   // paint or interactivity. The CSS gradient fallback shows until it mounts.
   const canvas = document.getElementById('hero-canvas');
   if (canvas instanceof HTMLCanvasElement) {
@@ -212,7 +212,7 @@ const nameHtml = site.name
     const ric = (window as any).requestIdleCallback as
       | ((cb: () => void, opts?: { timeout: number }) => number)
       | undefined;
-    // Don't fetch three.js at all until the hero is actually on screen
+    // Don't load it at all until the hero is actually on screen
     // (e.g. someone landing on /#contact never pays for it). The check runs
     // once the page is idle, and re-confirms a beat later, because the
     // browser's jump to an #anchor can land after the first observation.
