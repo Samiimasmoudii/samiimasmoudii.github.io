@@ -14,7 +14,7 @@ const REQUIRED = [
   'About',
   'Stackdrop',
   'Wayve Technologies',
-  'Teachable, Inc.',
+  'US edtech platform',
   'reconciliation engine',
   'Concordia',
   'Dynatrace',
