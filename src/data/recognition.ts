@@ -16,7 +16,7 @@ export const recognition: Award[] = [
     title: 'First Global Challenge 2017 — Silver + Gold Medal',
     org: 'First Skills · Washington D.C.',
     detail:
-      'Represented Tunisia at the international robotics olympiad, earning silver Medal For International Excellence Award. Mentored award-winning national robotics teams over 6 years in international competitions.',
+      'Represented Tunisia at the international robotics olympiad, earning a silver medal for international excellence. Mentored award-winning national robotics teams over 6 years in international competitions.',
   },
 
 ];

@@ -27,17 +27,17 @@ export const experience: Role[] = [
         client: 'Wayve Technologies',
         note: 'Autonomous-vehicle company · UK',
         bullets: [
-          "Engineer on the Systems & Insights Team - Peoples' HR automation — Building Integrations, Dashboards and automatio workflows.",
-          'Designed and shipped HR-platform integrations as event-sourced Retool workflows: Webhook-driven, auto corrective, with a full event-audit trail. Removed ~95% of manual data entry and gave operations leadership live visibility and corrective action',
+          'Engineer on the Systems & Insights team, working on HR automation: integrations, dashboards and automation workflows.',
+          'Designed and shipped HR-platform integrations as event-sourced Retool workflows: Webhook-driven, self-correcting, with a full event-audit trail. Removed ~95% of manual data entry and gave operations leadership live visibility and corrective action',
           'Built a React + TypeScript operations dashboard for shift-fulfillment view (planned-vs-actual staffing from scheduling, attendance, and leave feeds) retiring manual spreadsheets and giving non-technical operators self-serve visibility and resolution.',
         ],
       },
       {
-        client: 'Teachable, Inc.',
-        note: 'EdTech platform · US',
+        client: 'US edtech platform',
+        note: 'Client name withheld',
         bullets: [
           'Built and shipped a daily fraud/risk-scoring platform — data ingestion, ETL pipelines, schema design, and analyst + admin UIs',
-          'Unified billing, payment, and fraud-signal APIs into a Redshift-backed workflow that surfaces a ranked, explainable risk list across +10,000 accounts for real-time and batch review.',
+          'Unified billing, payment, and fraud-signal APIs into a Redshift-backed workflow that surfaces a ranked, explainable risk list across 10,000+ accounts for real-time and batch review.',
         ],
       },
       {
