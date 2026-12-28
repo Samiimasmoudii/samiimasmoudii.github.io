@@ -57,16 +57,17 @@ test('story page with reduced motion: finished drawing, no dot', async ({ page }
 });
 
 test('Blogs lists the story and the fraud-scoring write-up', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/blogs/');
   const blogs = page.locator('section:has(#blogs)');
   await expect(blogs.locator('article')).toHaveCount(2);
   await expect(blogs.locator(`a[href="${URL}"]`)).toHaveCount(1);
   await expect(blogs).toContainText('EdTech Fraud Risk-Scoring System');
-  await expect(page.locator('section:has(#projects)')).not.toContainText('EdTech Fraud');
+  await page.goto('/projects/');
+  await expect(page.locator('main')).not.toContainText('EdTech Fraud');
 });
 
 test('a project on GitHub shows the logo by its link', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/projects/');
   const link = page.locator('a.pcard__link[href^="https://github.com/"]').first();
   await expect(link.getByRole('img', { name: 'GitHub' })).toBeVisible();
   await expect(link).toContainText('View project');

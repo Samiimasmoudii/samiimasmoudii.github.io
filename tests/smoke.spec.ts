@@ -40,7 +40,7 @@ test('capture full-page desktop + mobile screenshots', async ({ browser }) => {
 });
 
 test('sections reveal on scroll', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/projects/');
   const heading = page.locator('#projects');
   await heading.scrollIntoViewIfNeeded();
   // The reveal animates opacity 0 → 1; the SectionHeading carries data-reveal.
