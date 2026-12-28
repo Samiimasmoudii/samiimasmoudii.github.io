@@ -1,0 +1,70 @@
+---
+// The nightly pipeline, drawn twice: wide (above 640px) and narrow (phones).
+// The static drawing is complete; the script only animates it.
+---
+
+<div class="pipewrap">
+<svg class="pipe wide" viewBox="-14 0 850 640" role="img" aria-labelledby="pt-wide"><title id="pt-wide">While I work, the agent writes a project log. Every night, a script prepares the session files, saves time and tokens, and two local models choose lines for a note. Once a month, Claude reviews all three records and suggests one habit to change, which feeds back into the work.</title><defs><marker id="ar-wide" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a89d8c"/></marker><marker id="ag-wide" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker></defs>
+
+  <rect class="panel" x="4" y="166" width="802" height="298" rx="10"/>
+  <text class="lane" x="20" y="20">While I work</text>
+  <text class="lane" x="131" y="194">Every night, on my own server</text>
+  <text class="lane" x="20" y="518">Once a month</text>
+  <path class="edge flow" data-edge="agent-log" d="M210 76H600" marker-end="url(#ar-wide)"/>
+  <path class="edge flow" data-edge="agent-sessions" d="M115 118V212" marker-end="url(#ar-wide)"/>
+  <path class="edge flow" data-edge="sessions-prepare" d="M210 254H310" marker-end="url(#ar-wide)"/>
+  <path class="edge flow" data-edge="prepare-usage" d="M500 254H600" marker-end="url(#ar-wide)"/>
+  <path class="edge flow" data-edge="prepare-mark" d="M405 296V318Q405 327 396 327H124Q115 327 115 336V358" marker-end="url(#ar-wide)"/>
+  <path class="edge flow" data-edge="mark-choose" d="M210 400H310" marker-end="url(#ar-wide)"/>
+  <path class="edge flow" data-edge="choose-note" d="M500 400H600" marker-end="url(#ar-wide)"/>
+  <path class="edge rail" data-edge="log-rail" d="M790 76H806Q818 76 818 88V254"/>
+  <path class="edge rail" data-edge="usage-rail" d="M790 254H818V400"/>
+  <path class="edge rail" data-edge="note-rail" d="M790 400H818"/>
+  <path class="edge gold plan" data-edge="rail-review" d="M818 400V562Q818 574 806 574H500" marker-end="url(#ag-wide)"/>
+  <path class="edge gold plan" data-edge="review-habit" d="M310 574H210" marker-end="url(#ag-wide)"/>
+  <path class="edge gold plan" data-edge="habit-agent" d="M20 574H4Q-8 574 -8 562V88Q-8 76 4 76H20" marker-end="url(#ag-wide)"/>
+  <g class="node proc" data-node="agent"><rect x="20" y="34" width="190" height="84" rx="6"/><text class="t" x="33" y="73.0" style="font-size:16.5px">I ask, the agent builds</text><text x="33" y="91.9" style="font-size:14px">Any project, any idea</text></g>
+  <g class="node rec" data-node="log"><rect x="600" y="28" width="190" height="96" rx="6"/><text class="t" x="613" y="55.1" style="font-size:16.5px">Project log</text><text x="613" y="74.0" style="font-size:14px">What I asked, what was</text><text x="613" y="91.9" style="font-size:14px">decided, why, and</text><text x="613" y="109.8" style="font-size:14px">what it replaces</text></g>
+  <g class="node proc" data-node="sessions"><rect x="20" y="212" width="190" height="84" rx="6"/><text class="t" x="33" y="251.0" style="font-size:16.5px">Session files</text><text x="33" y="269.9" style="font-size:14px">Everything said and run</text></g>
+  <g class="node proc" data-node="prepare"><rect x="310" y="212" width="190" height="84" rx="6"/><text class="t" x="323" y="242.0" style="font-size:16.5px">Script prepares</text><text x="323" y="260.9" style="font-size:14px">Hides keys, numbers</text><text x="323" y="278.9" style="font-size:14px">the sentences</text></g>
+  <g class="node rec" data-node="usage"><rect x="600" y="212" width="190" height="84" rx="6"/><text class="t" x="613" y="251.0" style="font-size:16.5px">Time and tokens</text><text x="613" y="269.9" style="font-size:14px">For every request</text></g>
+  <g class="node ai" data-node="mark"><rect x="20" y="358" width="190" height="84" rx="6"/><text class="t" x="33" y="388.0" style="font-size:16.5px">Small model marks</text><text x="33" y="406.9" style="font-size:14px">Points at results, with</text><text x="33" y="424.9" style="font-size:14px">help from a fixed rule</text></g>
+  <g class="node ai" data-node="choose"><rect x="310" y="358" width="190" height="84" rx="6"/><text class="t" x="323" y="388.0" style="font-size:16.5px">Large model chooses</text><text x="323" y="406.9" style="font-size:14px">Picks what's worth</text><text x="323" y="424.9" style="font-size:14px">keeping</text></g>
+  <g class="node rec" data-node="note"><rect x="600" y="358" width="190" height="84" rx="6"/><text class="t" x="613" y="388.0" style="font-size:16.5px">Nightly note</text><text x="613" y="406.9" style="font-size:14px">Lines copied word</text><text x="613" y="424.9" style="font-size:14px">for word by a script</text></g>
+  <g class="node plan" data-node="review"><rect x="310" y="532" width="190" height="84" rx="6"/><text class="t" x="323" y="562.0" style="font-size:16.5px">Monthly review</text><text x="323" y="580.9" style="font-size:14px">Claude reads all three</text><text x="323" y="598.9" style="font-size:14px">records. Not run yet.</text></g>
+  <g class="node goal" data-node="habit"><rect x="20" y="532" width="190" height="84" rx="6"/><text class="t" x="33" y="571.0" style="font-size:16.5px">One habit to change</text><text x="33" y="589.9" style="font-size:14px">The north star</text></g></svg>
+<svg class="pipe narrow" viewBox="0 0 320 786" role="img" aria-labelledby="pt-narrow"><title id="pt-narrow">While I work, the agent writes a project log. Every night, a script prepares the session files, saves time and tokens, and two local models choose lines for a note. Once a month, Claude reviews all three records and suggests one habit to change, which feeds back into the work.</title><defs><marker id="ar-narrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a89d8c"/></marker><marker id="ag-narrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker></defs>
+
+  <rect class="panel" x="8" y="142" width="300" height="408" rx="10"/>
+  <text class="lane" x="16" y="14">While I work</text>
+  <text class="lane" x="101" y="165">Every night, on my server</text>
+  <text class="lane" x="16" y="600">Once a month</text>
+  <path class="edge flow" data-edge="agent-log" d="M162 68H176" marker-end="url(#ar-narrow)"/>
+  <path class="edge flow" data-edge="agent-sessions" d="M89 106V178" marker-end="url(#ar-narrow)"/>
+  <path class="edge flow" data-edge="sessions-prepare" d="M89 240V268" marker-end="url(#ar-narrow)"/>
+  <path class="edge flow" data-edge="prepare-usage" d="M162 304H176" marker-end="url(#ar-narrow)"/>
+  <path class="edge flow" data-edge="prepare-mark" d="M89 340V368" marker-end="url(#ar-narrow)"/>
+  <path class="edge flow" data-edge="mark-choose" d="M89 440V468" marker-end="url(#ar-narrow)"/>
+  <path class="edge flow" data-edge="choose-note" d="M162 504H176" marker-end="url(#ar-narrow)"/>
+  <path class="edge rail" data-edge="log-rail" d="M300 68H306Q314 68 314 76V304"/>
+  <path class="edge rail" data-edge="usage-rail" d="M300 304H314V504"/>
+  <path class="edge rail" data-edge="note-rail" d="M300 504H314"/>
+  <path class="edge gold plan" data-edge="rail-review" d="M314 504V640Q314 648 306 648H162" marker-end="url(#ag-narrow)"/>
+  <path class="edge gold plan" data-edge="review-habit" d="M89 684V714" marker-end="url(#ag-narrow)"/>
+  <path class="edge gold plan" data-edge="habit-agent" d="M16 745H11Q3 745 3 737V76Q3 68 11 68H16" marker-end="url(#ag-narrow)"/>
+  <g class="node proc" data-node="agent"><rect x="16" y="30" width="146" height="76" rx="6"/><text class="t" x="29" y="65.4" style="font-size:14px">I ask, agent builds</text><text x="29" y="81.7" style="font-size:12px">Any project, any idea</text></g>
+  <g class="node rec" data-node="log"><rect x="176" y="24" width="124" height="88" rx="6"/><text class="t" x="189" y="50.0" style="font-size:14px">Project log</text><text x="189" y="66.4" style="font-size:12px">What I asked, what</text><text x="189" y="81.7" style="font-size:12px">was decided, why,</text><text x="189" y="97.1" style="font-size:12px">what it replaces</text></g>
+  <g class="node proc" data-node="sessions"><rect x="16" y="178" width="146" height="62" rx="6"/><text class="t" x="29" y="206.4" style="font-size:14px">Session files</text><text x="29" y="222.7" style="font-size:12px">Everything said and run</text></g>
+  <g class="node proc" data-node="prepare"><rect x="16" y="268" width="146" height="72" rx="6"/><text class="t" x="29" y="293.7" style="font-size:14px">Script prepares</text><text x="29" y="310.0" style="font-size:12px">Hides keys, numbers</text><text x="29" y="325.4" style="font-size:12px">the sentences</text></g>
+  <g class="node rec" data-node="usage"><rect x="176" y="268" width="124" height="72" rx="6"/><text class="t" x="189" y="301.4" style="font-size:14px">Time and tokens</text><text x="189" y="317.7" style="font-size:12px">For every request</text></g>
+  <g class="node ai" data-node="mark"><rect x="16" y="368" width="146" height="72" rx="6"/><text class="t" x="29" y="393.7" style="font-size:14px">Small model marks</text><text x="29" y="410.0" style="font-size:12px">Points at results, with</text><text x="29" y="425.4" style="font-size:12px">help from a rule</text></g>
+  <g class="node ai" data-node="choose"><rect x="16" y="468" width="146" height="72" rx="6"/><text class="t" x="29" y="493.7" style="font-size:14px">Large one chooses</text><text x="29" y="510.0" style="font-size:12px">Picks what's worth</text><text x="29" y="525.4" style="font-size:12px">keeping</text></g>
+  <g class="node rec" data-node="note"><rect x="176" y="468" width="124" height="72" rx="6"/><text class="t" x="189" y="493.7" style="font-size:14px">Nightly note</text><text x="189" y="510.0" style="font-size:12px">Lines copied</text><text x="189" y="525.4" style="font-size:12px">word for word</text></g>
+  <g class="node plan" data-node="review"><rect x="16" y="612" width="146" height="72" rx="6"/><text class="t" x="29" y="637.7" style="font-size:14px">Monthly review</text><text x="29" y="654.0" style="font-size:12px">Claude reads all three</text><text x="29" y="669.4" style="font-size:12px">records. Not run yet.</text></g>
+  <g class="node goal" data-node="habit"><rect x="16" y="714" width="146" height="62" rx="6"/><text class="t" x="29" y="742.4" style="font-size:14px">One new habit</text><text x="29" y="758.7" style="font-size:12px">The north star</text></g></svg>
+</div>
+
+<script>
+  import { initPipeline } from '../scripts/pipeline';
+  initPipeline();
+</script>

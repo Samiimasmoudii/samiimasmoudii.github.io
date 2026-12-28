@@ -1,18 +1,24 @@
 ---
 import { site } from '../data/site';
 
+interface Props {
+  /** Set to "/" on pages other than the home page. */
+  home?: string;
+}
+const { home = '' } = Astro.props;
+
 const links = [
-  { href: '#about', label: 'About' },
-  { href: '#work', label: 'Work' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
+  { href: `${home}#about`, label: 'About' },
+  { href: `${home}#work`, label: 'Work' },
+  { href: `${home}#projects`, label: 'Projects' },
+  { href: `${home}#skills`, label: 'Skills' },
+  { href: `${home}#contact`, label: 'Contact' },
 ];
 ---
 
 <header class="nav" id="nav" data-nav>
   <div class="nav__inner container">
-    <a class="nav__brand" href="#top" aria-label={`${site.name} — home`}>
+    <a class="nav__brand" href={home || '#top'} aria-label={`${site.name} — home`}>
       <span class="nav__name">SAM</span>
     </a>
 

@@ -1,0 +1,194 @@
+---
+/*
+ * The story behind the session-notes experiment. The words and numbers are
+ * Sami's, copied from the original write-up: don't reword them here.
+ */
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PipelineDiagram from '../../components/PipelineDiagram.astro';
+import '../../styles/story.css';
+---
+
+<Base
+  title="I build faster than I can remember why"
+  description="An open experiment: a home server, a few local AI models and a coding agent, all trying to record why my projects change."
+  ogDescription="An open experiment in giving fast, messy building a spine."
+>
+  <Nav home="/" />
+  <main id="main" class="story">
+    <header class="story__head">
+      <a class="story__back" href="/#projects">← Projects</a>
+      <h1>I build faster than I can remember why</h1>
+      <p class="story__lead">Ideas arrive at midnight and an agent starts building them, so a week later I often can't say why anything was decided. This is my open experiment in giving that speed a spine.</p>
+    </header>
+
+<section>
+<h2 data-reveal>Too many ideas, no backbone</h2>
+<p>I build projects all the time. When an idea sparks at midnight, I note it down and then either spin up an agent to work on it or do it myself. The result is a huge pile of unfinished tasks and rushed projects with no backbone, where decisions get skipped until one of them breaks the whole thing and I start a brand new project after burning an ungodly amount of time and tokens.</p>
+
+<p>The history is all there, since in nine days my coding agent saved 159 MB of files covering 47 sessions across 8 projects. It just isn't in a form where I can read back what was finished, what I reversed, or why.</p>
+</section>
+
+<section>
+<h2 data-reveal>The north star</h2>
+<p>I don't want to kill the creativity. I want enough guards, systems and organisation around it that I save time and build better ideas, so the whole project aims at one thing:</p>
+<p class="star">Every month, change one habit because the record showed me a pattern.</p>
+<p>To get there, the record has to answer four questions:</p>
+<ul>
+<li>Which decisions do I keep overturning?</li>
+<li>Was a change a bug fix, or just a vibe?</li>
+<li>What stays unfinished?</li>
+<li>Where do my hours and tokens go?</li>
+</ul>
+<p>I'm not there yet, because the first monthly review hasn't run and I haven't changed a habit. What I have so far is a first version of the record and some honest numbers about how good it is.</p>
+</section>
+
+<section>
+<h2 data-reveal>How it got built</h2>
+<ol class="steps">
+
+<li><div><h3>I started with one small local model</h3><p>It ran on my home server, which has no graphics card, and read my finished sessions. It was poor at spotting the facts that mattered, finding 19 out of 49 at best.</p></div></li>
+
+<li><div><h3>I gave it a bigger partner</h3><p>With a second, larger model choosing among the sentences the small one had marked, the best run reached 22.</p></div></li>
+
+<li><div><h3>I took the pen away from both</h3><p>I stopped letting the models write. They only point at sentence numbers and a script copies those sentences word for word, so a model can't make up a result, although it can still repeat something that was wrong in the session.</p></div></li>
+
+<li><div><h3>I asked the agent to keep a record as it works</h3><p>Reading a session afterwards misses too much, so the agent now notes what I asked for, what was decided and why, and which earlier decision it replaces. A nightly script adds the time and tokens each request took.</p></div></li>
+</ol>
+</section>
+
+<section>
+<h2 data-reveal>What the tests showed</h2>
+<p>To measure this, Claude read 10 of my real sessions and listed 49 facts a developer would want to find a month later, such as things built, decisions taken and flaws found. Each setup was then scored on how many of them reached its notes.</p>
+
+<div class="fig"><h3>A simple rule almost tied with two AI models</h3>
+<p class="sub">Facts kept, out of 49. Each dot is one run or variant, and the number is the best one.</p>
+<ul class="key"><li><i class="ai"></i>Uses AI models</li><li><i class="no"></i>No AI</li></ul>
+
+<div class="row"><span class="lab">Git commit messages only</span><span class="track"><i class="no" style="left:2.04%" tabindex="0" role="img" aria-label="Git commit messages only: 1 of 49" data-tip="Git commit messages only: 1 of 49"></i><b style="left:2.04%">1</b></span></div>
+<div class="row"><span class="lab">Small model alone</span><span class="track"><i class="ai" style="left:32.65%" tabindex="0" role="img" aria-label="Small model alone: 16 of 49" data-tip="Small model alone: 16 of 49"></i><i class="ai" style="left:38.78%" tabindex="0" role="img" aria-label="Small model alone: 19 of 49" data-tip="Small model alone: 19 of 49"></i><b style="left:38.78%">19</b></span></div>
+<div class="row"><span class="lab">Large model alone</span><span class="track"><i class="ai" style="left:34.69%" tabindex="0" role="img" aria-label="Large model alone: 17 of 49" data-tip="Large model alone: 17 of 49"></i><b style="left:34.69%">17</b></span></div>
+<div class="row"><span class="lab">Small model marks, large one chooses</span><span class="track"><i class="ai" style="left:36.73%" tabindex="0" role="img" aria-label="Small model marks, large one chooses: 18 of 49" data-tip="Small model marks, large one chooses: 18 of 49"></i><i class="ai" style="left:44.90%" tabindex="0" role="img" aria-label="Small model marks, large one chooses: 22 of 49" data-tip="Small model marks, large one chooses: 22 of 49"></i><b style="left:44.90%">22</b></span></div>
+<div class="row"><span class="lab">Simple rule, no AI</span><span class="track"><i class="no" style="left:42.86%" tabindex="0" role="img" aria-label="Simple rule, no AI: 21 of 49" data-tip="Simple rule, no AI: 21 of 49"></i><i class="no" style="left:48.98%" tabindex="0" role="img" aria-label="Simple rule, no AI: 24 of 49" data-tip="Simple rule, no AI: 24 of 49"></i><b style="left:48.98%">24</b></span></div>
+<div class="row"><span class="lab">Rule and both models</span><span class="track"><i class="ai" style="left:46.94%" tabindex="0" role="img" aria-label="Rule and both models: 23 of 49" data-tip="Rule and both models: 23 of 49"></i><i class="ai" style="left:48.98%" tabindex="0" role="img" aria-label="Rule and both models: 24 of 49" data-tip="Rule and both models: 24 of 49"></i><i class="ai" style="left:51.02%" tabindex="0" role="img" aria-label="Rule and both models: 25 of 49" data-tip="Rule and both models: 25 of 49"></i><b style="left:51.02%">25</b></span></div>
+<div class="row"><span class="lab">Same, with longer notes</span><span class="track"><i class="ai" style="left:53.06%" tabindex="0" role="img" aria-label="Same, with longer notes: 26 of 49" data-tip="Same, with longer notes: 26 of 49"></i><i class="ai" style="left:61.22%" tabindex="0" role="img" aria-label="Same, with longer notes: 30 of 49" data-tip="Same, with longer notes: 30 of 49"></i><b style="left:61.22%">30</b></span></div>
+<p class="note">The rule keeps the opening sentences of the agent's answers, because agents tend to say the outcome first. Where the models earned their place was accuracy, with about 98% of their lines true against 91% for the rule, although I haven't checked the longer notes for that yet. Commit messages are at a disadvantage here, since a fact was matched using the agent's wording.</p>
+<details class="nums"><summary>Show the numbers</summary><div class="scroll" tabindex="0" role="group" aria-label="Numbers"><table>
+<tr><th>Setup</th><th>Facts kept per run, of 49</th></tr>
+<tr><td>Git commit messages only</td><td>1</td></tr>
+<tr><td>Small model alone</td><td>16, 19</td></tr>
+<tr><td>Large model alone</td><td>17</td></tr>
+<tr><td>Small model marks, large one chooses</td><td>18, 22</td></tr>
+<tr><td>Simple rule, no AI</td><td>21, 24</td></tr>
+<tr><td>Rule and both models</td><td>23, 24, 25</td></tr>
+<tr><td>Same, with longer notes</td><td>26, 30</td></tr></table></div></details></div>
+
+<div class="fig"><h3>More than half of the facts got lost on the way</h3>
+<p class="sub">Each circle is one of the 49 facts, in the finished night job.</p>
+<div class="units" role="img" aria-label="23 kept, 11 spotted but not chosen, 12 never spotted, 3 blocked by a fixed rule"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+<ul class="key"><li><i class="k"></i>23 kept in the note</li><li><i class="p"></i>11 spotted, then not chosen</li><li><i class="m"></i>12 never spotted</li><li><i class="b"></i>3 blocked by a fixed rule</li></ul></div>
+
+<div class="fig"><h3>It remembers what I built better than what I decided</h3>
+<p class="sub">Share of facts kept by the rule and both models, average of three runs.</p>
+
+<div class="row"><span class="lab">Main thing built<small>6 facts</small></span><span class="track bar"><i style="width:83%" tabindex="0" role="img" aria-label="Main thing built: 83% kept" data-tip="Main thing built: 83% kept"></i><b style="left:83%">83%</b></span></div>
+<div class="row"><span class="lab">Decision<small>3 facts</small></span><span class="track bar"><i style="width:44%" tabindex="0" role="img" aria-label="Decision: 44% kept" data-tip="Decision: 44% kept"></i><b style="left:44%">44%</b></span></div>
+<div class="row"><span class="lab">Single feature or change<small>8 facts</small></span><span class="track bar"><i style="width:38%" tabindex="0" role="img" aria-label="Single feature or change: 38% kept" data-tip="Single feature or change: 38% kept"></i><b style="left:38%">38%</b></span></div>
+<div class="row"><span class="lab">Flaw found<small>6 facts</small></span><span class="track bar"><i style="width:33%" tabindex="0" role="img" aria-label="Flaw found: 33% kept" data-tip="Flaw found: 33% kept"></i><b style="left:33%">33%</b></span></div>
+<div class="row"><span class="lab">Document made<small>7 facts</small></span><span class="track bar"><i style="width:33%" tabindex="0" role="img" aria-label="Document made: 33% kept" data-tip="Document made: 33% kept"></i><b style="left:33%">33%</b></span></div>
+<div class="row"><span class="lab">Answer to a question<small>4 facts</small></span><span class="track bar"><i style="width:25%" tabindex="0" role="img" aria-label="Answer to a question: 25% kept" data-tip="Answer to a question: 25% kept"></i><b style="left:25%">25%</b></span></div>
+<div class="row"><span class="lab">Corrected number or file cleanup<small>3 facts</small></span><span class="track bar"><i style="width:0%" tabindex="0" role="img" aria-label="Corrected number or file cleanup: 0% kept" data-tip="Corrected number or file cleanup: 0% kept"></i><b style="left:0%">0%</b></span></div>
+<p class="note">These groups are small, so one fact moves a bar a lot. Another 12 facts of other kinds aren't shown.</p>
+<details class="nums"><summary>Show the numbers</summary><div class="scroll" tabindex="0" role="group" aria-label="Numbers"><table>
+<tr><th>Kind of fact</th><th>Facts</th><th>Rule and both models</th><th>Small model alone</th></tr>
+<tr><td>Main thing built</td><td>6</td><td>83%</td><td>75%</td></tr>
+<tr><td>Decision</td><td>3</td><td>44%</td><td>17%</td></tr>
+<tr><td>Single feature or change</td><td>8</td><td>38%</td><td>6%</td></tr>
+<tr><td>Flaw found</td><td>6</td><td>33%</td><td>42%</td></tr>
+<tr><td>Document made</td><td>7</td><td>33%</td><td>0%</td></tr>
+<tr><td>Answer to a question</td><td>4</td><td>25%</td><td>25%</td></tr>
+<tr><td>Corrected number or file cleanup</td><td>3</td><td>0%</td><td>0%</td></tr></table></div></details></div>
+
+<div class="fig"><h3>Recording live catches more changes of mind</h3>
+<p class="sub">Reversed decisions found, in a separate test: five tiny invented projects, 30 scripted requests.</p>
+
+<div class="row"><span class="lab">Agent keeping its own log</span><span class="pips" role="img" aria-label="8 of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><b>8 of 10</b></span></div>
+<div class="row"><span class="lab">Small local model, afterwards</span><span class="pips" role="img" aria-label="5 of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><b>5 of 10</b></span></div>
+<div class="row"><span class="lab">Larger local model, afterwards</span><span class="pips" role="img" aria-label="4 of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><b>4 of 10</b></span></div>
+<p class="note">The agent sees the whole session, while the local models saw only the requests and replies. Its log cost about 11% more new and output tokens, plus 29% more cached ones.</p>
+<details class="nums"><summary>Show the numbers</summary><div class="scroll" tabindex="0" role="group" aria-label="Numbers"><table>
+<tr><th>Method</th><th>Request type right</th><th>Reversals found</th><th>Linked to what they replaced</th><th>Entries</th></tr>
+<tr><td>Agent's own log</td><td>25 of 30</td><td>8 of 10</td><td>6 of 10</td><td>85</td></tr>
+<tr><td>Qwen3.5 4B afterwards</td><td>23 of 30</td><td>5 of 10</td><td>4 of 10</td><td>113</td></tr>
+<tr><td>Qwen3.5 9B afterwards</td><td>22 of 30</td><td>4 of 10</td><td>4 of 10</td><td>120</td></tr></table></div></details></div>
+</section>
+
+<section>
+<h2 data-reveal>What I changed because of it</h2>
+<table class="learn">
+
+<tr><th>What I learned</th><th>What I did</th></tr>
+
+<tr><td>Local models reading afterwards miss many reversed decisions.</td><td>The agent now records them while it works, and the local models stay on as a backup for when it forgets.</td></tr>
+
+<tr><td>The agent's first log was far too long, at 85 entries.</td><td>I cut it to one short line per request and at most two more entries, a version I haven't tested yet.</td></tr>
+
+<tr><td>A plain rule is surprisingly good at finding facts.</td><td>The rule now works alongside the models instead of being replaced by them.</td></tr>
+
+<tr><td>Allowing longer notes raised the count to 26 and 30.</td><td>Two runs don't prove much, so checking those lines is still on my list.</td></tr>
+
+<tr><td>Time and tokens don't need a model.</td><td>A script reads them straight from the session files.</td></tr>
+</table>
+</section>
+
+<section>
+<h2 data-reveal>The final pipeline</h2>
+<p>The agent writes one record while I work and my server adds two more overnight, and the plan is for a monthly review of all three to end in one habit to change.</p>
+<PipelineDiagram />
+<ul class="key"><li><i class="ai"></i>Local AI model</li><li><i class="rk"></i>Record that's kept</li><li><i class="pk"></i>Planned, not run yet</li></ul>
+<p>On the server, text that looks like a key or password is hidden before a local model reads it, and a fixed rule keeps advice, plans and commands from being listed as done.</p>
+</section>
+
+<section>
+<h2 data-reveal>What I can't claim yet</h2>
+<p>I tuned the method on the same 10 sessions it was scored on, so it will probably do worse on new ones. Claude listed the facts, built the method and scored it, and no person has checked those scores. It has also only been tried on one developer's work, which is mine, and on my home server, not on a laptop.</p>
+<details class="tech"><summary>Technical details</summary>
+<h3>Machine and models</h3>
+<p>An 8-core desktop processor, 32 GB of memory, no graphics card, running llama.cpp. The small model is Qwen3.5 4B (Q4_K_M): about 100 tokens a second reading, 12 writing. The large one is Qwen3.6 35B-A3B (IQ4_XS), a mixture-of-experts model: 74 reading, 11.5 writing.</p>
+<p>Both together need about 20 GB of free memory and take 16 to 19 minutes for 10 sessions. Using the small model for both steps needs about 5 GB and kept 20 facts in one run.</p>
+<h3>Tuning</h3>
+<p>Smaller pieces helped. Compared with 14,000 characters, the share of facts marked rose from 52% to 66% in the first tenth of an answer, and from 23% to 40% in the next part. Marking even more sentences didn't get more facts into the notes, which points at the choosing step.</p>
+<h3>Scoring</h3>
+<p>A fact counts as kept when a line matches a text pattern written for it. Reading lines by hand gave the same or nearly the same counts wherever both were done. The two-model job's lead over the rule is one fact, smaller than the gap between two runs. The rule's best variant was also picked after seeing several.</p>
+<p>In the second test, a change of storage format counts as a reversal. If it counts as an ordinary change, all three methods label 24 of 30 requests correctly. The agent's log still finds more reversals (7 of 9, against 5 and 4), with two false alarms.</p>
+<h3>Why local</h3>
+<p>Keeping it local means private code stays on my machine and the nightly job uses none of my Claude subscription. Cost turned out to matter less than I expected, because after trimming, nine days of sessions come to about 86,000 tokens, under 1% of the 11.7 million they used (not counting cached reads).</p>
+<p>I still want this system to evolve independently of how good my coding agent is, and to keep running locally on very modest resources.</p>
+</details>
+</section>
+
+<section>
+<h2 data-reveal>What happens next</h2>
+<p>This is an open project. I'm running the current version on real projects for two weeks to see what it catches, what it misses, and whether any pattern is worth acting on.</p>
+<p>I'm also not the first person to ask these questions, and this is the work I want to learn from:</p>
+<ul>
+<li><a href="https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html">Architecture decision records</a> are short notes that aren't reopened once accepted. A changed decision gets a new note, and the old one links to it, much as my log does.</li>
+<li><a href="https://en.wikipedia.org/wiki/Personal_software_process">The Personal Software Process</a> has one developer track their own time and defects, phase by phase. It's the closest thing to this project I've found so far.</li>
+<li><a href="https://www.gitclear.com/industry_stats/ai_code_quality_signal_graphs">Code churn</a>, as GitClear measures it, is the share of new lines rewritten or removed within two weeks. It could be a second way to spot a reversal without asking any model.</li>
+<li><a href="https://arxiv.org/abs/2410.18379">A study of developers' "bad days"</a> collected daily diaries and used system data to check the impact of bad experiences. I like that pairing of what people feel and what the logs say.</li>
+<li><a href="https://doaj.org/article/f838f2a538ea48e7a3b15ce99befe612">Mining software repositories</a> is the research field that studies project history at scale, and this example looks at how open source projects record decisions.</li>
+</ul>
+<p>I'll share what I find, including the parts that don't work.</p>
+</section>
+  </main>
+  <div id="tip" role="status"></div>
+  <Footer />
+</Base>
+
+<script>
+  import { initReveals } from '../../scripts/reveal';
+  import { initTips } from '../../scripts/tips';
+  initReveals();
+  initTips();
+</script>

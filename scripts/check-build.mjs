@@ -36,4 +36,11 @@ if (missing.length) {
   console.error('check-build FAIL — missing:', missing);
   process.exit(1);
 }
-console.log(`check-build OK — ${REQUIRED.length} assertions passed`);
+
+// The story page is built and linked from the project list.
+const story = readFileSync(new URL('../dist/projects/build-with-a-spine/index.html', import.meta.url), 'utf8');
+if (!html.includes('href="/projects/build-with-a-spine/"') || !story.includes('The final pipeline') || story.includes('NOTE FOR THE WEBSITE DEVELOPER')) {
+  console.error('check-build FAIL — story page');
+  process.exit(1);
+}
+console.log(`check-build OK — ${REQUIRED.length} assertions passed, story page present`);
