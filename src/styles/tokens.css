@@ -31,4 +31,5 @@
   --content-width: 1100px;
   --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
   --radius: 14px;
+  --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.4);
 }

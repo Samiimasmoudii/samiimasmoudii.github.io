@@ -29,8 +29,13 @@ import { recognition } from '../data/recognition';
     padding: 1.6rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    border-top: 2px solid var(--accent);
     background: linear-gradient(var(--surface), transparent);
+  }
+  .award {
+    transition: box-shadow 0.2s ease;
+  }
+  .award:hover {
+    box-shadow: var(--shadow-hover);
   }
   .award__title {
     font-size: 1.1rem;

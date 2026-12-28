@@ -60,12 +60,10 @@ const isLocal = (link: string) => link.startsWith('/');
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    transition: box-shadow 0.2s ease;
   }
   .pcard:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    background: var(--surface-2);
+    box-shadow: var(--shadow-hover);
   }
   .pcard__top {
     display: flex;
