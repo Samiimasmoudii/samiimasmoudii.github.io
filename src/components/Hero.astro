@@ -44,7 +44,7 @@ const nameHtml = site.name
 <style>
   .hero {
     position: relative;
-    min-height: 100svh;
+    min-height: min(70svh, 700px); /* leave the page links in view */
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -104,6 +104,12 @@ const nameHtml = site.name
     box-shadow: 0 0 16px var(--accent-glow);
     vertical-align: -0.08em;
     animation: cursor-blink 1.1s steps(1) infinite;
+  }
+  /* The name stacks on phones, which strands the cursor on its own line. */
+  @media (max-width: 600px) {
+    .hero__cursor {
+      display: none;
+    }
   }
   @keyframes cursor-blink {
     50% {

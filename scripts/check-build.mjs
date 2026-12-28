@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 // Content gate: assert required strings are present in the built HTML.
 // This list grows as sections land. Strings are verbatim from the built site.
-const PAGES = ['', 'about/', 'work/', 'projects/', 'blogs/', 'contact/'];
+const PAGES = ['', 'work/', 'projects/', 'blogs/', 'contact/'];
 const html = PAGES.map((p) => readFileSync(new URL(`../dist/${p}index.html`, import.meta.url), 'utf8')).join('');
 
 const REQUIRED = [

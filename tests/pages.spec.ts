@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-for (const path of ['/about/', '/work/', '/projects/', '/blogs/', '/contact/']) {
+for (const path of ['/work/', '/projects/', '/blogs/', '/contact/']) {
   test(`${path}: one main heading, marked in the menu, accessible, fits a phone`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 390, height: 844 });
@@ -14,3 +14,13 @@ for (const path of ['/about/', '/work/', '/projects/', '/blogs/', '/contact/']) 
     expect(serious.map((v) => v.id)).toEqual([]);
   });
 }
+
+test('the home page has About, Skills and Recognition and links to the other pages', async ({ page }) => {
+  await page.goto('/');
+  for (const name of ['About', 'Skills', 'Recognition']) {
+    await expect(page.getByRole('heading', { level: 2, name })).toHaveCount(1);
+  }
+  for (const href of ['/work/', '/projects/', '/blogs/', '/contact/']) {
+    await expect(page.getByRole('navigation', { name: 'Pages' }).locator(`a[href="${href}"]`)).toBeVisible();
+  }
+});
