@@ -16,6 +16,7 @@
   /* Type families — mono carries headings too; this is a terminal, not a brochure */
   --font-display: 'Space Mono', ui-monospace, 'SFMono-Regular', monospace;
   --font-body: 'Public Sans', system-ui, sans-serif;
+  --font-lead: 'Bricolage Grotesque', var(--font-body);
   --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   /* Fluid type scale */
@@ -30,6 +31,6 @@
   --space-section: clamp(4rem, 3rem + 6vw, 9rem);
   --content-width: 1100px;
   --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
-  --radius: 14px;
+  --radius: 6px;
   --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.4);
 }
