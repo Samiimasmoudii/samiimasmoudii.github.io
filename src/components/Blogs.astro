@@ -1,0 +1,10 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Cards from './Cards.astro';
+import { blogs } from '../data/blogs';
+---
+
+<section class="section container" aria-labelledby="blogs">
+  <SectionHeading index="04" title="Blogs" id="blogs" />
+  <Cards items={blogs} linkLabel="Read article" />
+</section>

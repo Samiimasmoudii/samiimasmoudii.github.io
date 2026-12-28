@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const URL = '/projects/build-with-a-spine/';
+const URL = '/blogs/build-with-a-spine/';
 
 /** Boxes and lines still hidden or unfinished in the drawing that is showing. */
 const unfinished = (page: Page) =>
@@ -56,7 +56,18 @@ test('story page with reduced motion: finished drawing, no dot', async ({ page }
   await expect(page.locator('.pipe-dot')).toHaveCount(0);
 });
 
-test('project list links to the story', async ({ page }) => {
+test('Blogs lists the story and the fraud-scoring write-up', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator(`a[href="${URL}"]`)).toHaveCount(1);
+  const blogs = page.locator('section:has(#blogs)');
+  await expect(blogs.locator('article')).toHaveCount(2);
+  await expect(blogs.locator(`a[href="${URL}"]`)).toHaveCount(1);
+  await expect(blogs).toContainText('EdTech Fraud Risk-Scoring System');
+  await expect(page.locator('section:has(#projects)')).not.toContainText('EdTech Fraud');
+});
+
+test('a project on GitHub shows the logo by its link', async ({ page }) => {
+  await page.goto('/');
+  const link = page.locator('a.pcard__link[href^="https://github.com/"]').first();
+  await expect(link.getByRole('img', { name: 'GitHub' })).toBeVisible();
+  await expect(link).toContainText('View project');
 });

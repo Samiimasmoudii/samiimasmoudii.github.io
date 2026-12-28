@@ -37,9 +37,9 @@ if (missing.length) {
   process.exit(1);
 }
 
-// The story page is built and linked from the project list.
-const story = readFileSync(new URL('../dist/projects/build-with-a-spine/index.html', import.meta.url), 'utf8');
-if (!html.includes('href="/projects/build-with-a-spine/"') || !story.includes('The final pipeline') || story.includes('NOTE FOR THE WEBSITE DEVELOPER')) {
+// The story page is built and linked from the Blogs section.
+const story = readFileSync(new URL('../dist/blogs/build-with-a-spine/index.html', import.meta.url), 'utf8');
+if (!html.includes('href="/blogs/build-with-a-spine/"') || !story.includes('The final pipeline') || story.includes('NOTE FOR THE WEBSITE DEVELOPER')) {
   console.error('check-build FAIL — story page');
   process.exit(1);
 }
