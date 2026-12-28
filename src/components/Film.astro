@@ -1,0 +1,163 @@
+---
+// The About film. It has no frame: the page is its sky, and its edges fade away.
+---
+
+<figure class="film">
+  <div class="film__stage">
+    <canvas
+      class="film__canvas"
+      role="img"
+      aria-label="Animated story: water carries energy from a tower through a generator to a team with a burst pipe, which Sami fixes. Sami turns a colleague's many ideas into one answer, wakes a factory and builds a CEO a dashboard. One button, and energy flows between everyone."
+    ></canvas>
+  </div>
+  <p class="film__caption" aria-hidden="true"></p>
+  <button class="film__toggle" type="button" hidden>Pause</button>
+</figure>
+
+<script>
+  const film = document.querySelector<HTMLElement>('.film');
+
+  async function start(root: HTMLElement) {
+    const canvas = root.querySelector('canvas')!;
+    const caption = root.querySelector<HTMLElement>('.film__caption')!;
+    const toggle = root.querySelector<HTMLButtonElement>('.film__toggle')!;
+    const { createFilm, captionAt, STORY, STILL } = await import('../scripts/film/film.js');
+    const page = getComputedStyle(root.closest('section') ?? document.body).backgroundColor;
+
+    let view: ReturnType<typeof createFilm>;
+    try {
+      view = createFilm(canvas, page);
+    } catch {
+      root.hidden = true; // no WebGL
+      return;
+    }
+
+    // length of one loop in seconds; ?seconds=18 tries another pace
+    const SECONDS = Number(new URLSearchParams(location.search).get('seconds')) || 10;
+    let time = 0;
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = true;
+    let frame = 0;
+    let last = 0;
+    let slow = 0; // seconds spent on the first 60 frames
+    let counted = 0;
+    if (paused) time = STILL;
+
+    const draw = () => {
+      const t = view.draw(time);
+      const text = captionAt(t);
+      if (caption.textContent !== text) caption.textContent = text;
+    };
+    const tick = (now: number) => {
+      if (last) {
+        const seconds = Math.min(0.1, (now - last) / 1000);
+        time = (time + (seconds * STORY) / SECONDS) % STORY;
+        // under 30 frames a second: draw it lighter
+        if (counted < 60) {
+          slow += seconds;
+          if (++counted === 60 && slow > 2) view.lighten();
+        }
+      }
+      last = now;
+      draw();
+      frame = requestAnimationFrame(tick);
+    };
+    // Run only while on screen and not paused.
+    const run = () => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      toggle.textContent = paused ? 'Play' : 'Pause';
+      if (!paused && visible) frame = requestAnimationFrame(tick);
+    };
+
+    new ResizeObserver(() => {
+      view.resize(canvas.clientWidth, canvas.clientHeight);
+      draw();
+    }).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      run();
+    }).observe(root);
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      run();
+    });
+    toggle.hidden = false;
+    run();
+  }
+
+  // three.js and the scene are only fetched once the section is close.
+  if (film) {
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        start(film);
+      },
+      { rootMargin: '600px' },
+    );
+    near.observe(film);
+  }
+</script>
+
+<style>
+  .film {
+    position: relative;
+    /* full width of the window, whatever the text column is */
+    width: 100vw;
+    margin: clamp(1.5rem, 4vw, 3rem) 0 -2.5rem calc(50% - 50vw);
+    /* a warm dusk behind the city that dies away into the page */
+    background: radial-gradient(55% 42% at 50% 46%, rgba(255, 146, 82, 0.13), transparent 100%);
+  }
+  .film__stage {
+    height: clamp(380px, 46vw, 680px);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+      linear-gradient(to bottom, transparent, #000 16%, #000 76%, transparent);
+    mask-image:
+      linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+      linear-gradient(to bottom, transparent, #000 16%, #000 76%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .film__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .film__caption {
+    position: absolute;
+    inset: auto 1rem 0.5rem;
+    min-height: 1.5em;
+    text-align: center;
+    font-family: var(--font-lead);
+    font-size: var(--step-1);
+    color: var(--text);
+    text-shadow: 0 1px 8px var(--surface);
+  }
+  .film__toggle {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 0;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.2rem 0.7rem;
+    cursor: pointer;
+  }
+  .film__toggle:hover {
+    color: var(--text);
+  }
+  @media (max-width: 600px) {
+    .film__stage {
+      height: 108vw;
+    }
+    .film__caption {
+      bottom: 2rem;
+      font-size: var(--step-0);
+    }
+  }
+</style>
