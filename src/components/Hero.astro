@@ -77,8 +77,10 @@ const nameHtml = site.name
   .hero__block {
     width: fit-content;
     max-width: 100%;
+    margin-inline: auto;
   }
   .hero__name {
+    text-align: center;
     font-size: var(--step-4);
     line-height: 0.92;
     letter-spacing: -0.01em;
@@ -88,6 +90,10 @@ const nameHtml = site.name
   /* NOTE: .hero__word / .hero__letter / .hero__space are styled in global.css
      because the name is injected via set:html and Astro's scoped styles would
      not apply to injected markup. */
+  /* as much room before the name as the cursor takes after it */
+  .hero__name {
+    padding-left: calc(0.5ch + 0.15em);
+  }
   .hero__cursor {
     display: inline-block;
     width: 0.5ch;
@@ -100,7 +106,7 @@ const nameHtml = site.name
   /* The name stacks on phones, which strands the cursor on its own line. */
   @media (max-width: 600px) {
     .hero__name {
-      text-align: center;
+      padding-left: 0;
     }
     .hero__cursor {
       display: none;

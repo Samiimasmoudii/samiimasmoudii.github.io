@@ -30,25 +30,6 @@ body {
   overflow-x: hidden;
 }
 
-/* CRT scanlines — a fixed, static texture over the whole page. Faint enough
-   to read as "terminal glass" rather than obscure content; no animation, so
-   it costs nothing for prefers-reduced-motion and never needs an exception. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 180, 84, 0.05) 0px,
-    rgba(255, 180, 84, 0.05) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  mix-blend-mode: overlay;
-}
-
 h1,
 h2,
 h3 {
