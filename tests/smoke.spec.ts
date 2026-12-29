@@ -21,8 +21,7 @@ test('capture full-page desktop + mobile screenshots', async ({ browser }) => {
     ['desktop', { width: 1280, height: 900 }],
     ['mobile', { width: 390, height: 844 }],
   ] as const) {
-    // reduced motion: the film holds one frame, which is all a screenshot needs
-    const ctx = await browser.newContext({ baseURL: 'http://localhost:4321', viewport, reducedMotion: 'reduce' });
+    const ctx = await browser.newContext({ baseURL: 'http://localhost:4321', viewport });
     const page = await ctx.newPage();
     await page.goto('/');
     await page.waitForTimeout(1600);

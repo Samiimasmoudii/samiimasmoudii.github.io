@@ -2,7 +2,7 @@ import type { Project } from './projects';
 
 export const blogs: Project[] = [
   {
-    name: 'I build faster than I can remember why',
+    name: 'Developing Context Management',
     period: '2026 — Present',
     summary:
       'An open experiment: a home server, a few local AI models and a coding agent, all trying to record why my projects change.',

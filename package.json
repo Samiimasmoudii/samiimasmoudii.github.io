@@ -10,6 +10,7 @@
     "verify": "node scripts/check-build.mjs"
   },
   "dependencies": {
+    "@fontsource/pixelify-sans": "^6.0.0",
     "astro": "^4.16.0",
     "three": "^0.186.0"
   },

@@ -1,20 +1,43 @@
 ---
-const pages = [
-  { href: '/work/', label: 'Work' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/blogs/', label: 'Blogs' },
-  { href: '/contact/', label: 'Contact' },
+import { pixelIcon, type IconName } from '../data/pixelIcons';
+
+// each page fills with its own things when pointed at
+const pages: { href: string; label: string; icons: IconName[] }[] = [
+  { href: '/work/', label: 'Work', icons: ['suitcase', 'laptop', 'money', 'data'] },
+  { href: '/projects/', label: 'Projects', icons: ['bulb', 'heart', 'ruler', 'gear', 'rocket'] },
+  { href: '/blogs/', label: 'Blogs', icons: ['glasses', 'books', 'math', 'search', 'flask'] },
+  { href: '/contact/', label: 'Contact', icons: ['camera', 'phone', 'mail', 'chat', 'send'] },
 ];
+const colours = ['#ffb454', '#7cc4b8', '#e07a68', '#8fb0cc', '#a98fce', '#8fce98'];
+const CELLS = 24; // 6 across, 4 down
 ---
 
 <nav class="pages container" aria-label="Pages">
   <ul>
     {
-      pages.map((p) => (
+      pages.map((page) => (
         <li>
-          <a href={p.href}>
-            {p.label}
-            <span aria-hidden="true">→</span>
+          <a href={page.href}>
+            <span class="pages__icons" aria-hidden="true">
+              {Array.from({ length: CELLS }, (_, i) => {
+                // step through the icons so that neighbours differ
+                const icon = pixelIcon(page.icons[(i + Math.floor(i / 6) * 2) % page.icons.length]);
+                // the middle is left free for the name
+                const middle = i % 6 > 0 && i % 6 < 5 && i > 5 && i < 18;
+                return middle ? (
+                  <span />
+                ) : (
+                  <svg
+                    viewBox={`0 0 ${icon.width} ${icon.height}`}
+                    style={`color: ${colours[(i * 5 + Math.floor(i / 6)) % colours.length]}; --wait: ${((i * 7) % CELLS) * 14}ms; --tilt: ${((i * 37) % 5) * 3 - 6}deg`}
+                    shape-rendering="crispEdges"
+                  >
+                    <path d={icon.path} fill="currentColor" />
+                  </svg>
+                );
+              })}
+            </span>
+            <span class="pages__label">{page.label}</span>
           </a>
         </li>
       ))
@@ -34,27 +57,63 @@ const pages = [
     padding: 0;
   }
   .pages a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 1.4rem;
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 7rem;
+    overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    font-size: 1.2rem;
-    font-weight: 500;
-    transition: box-shadow 0.2s ease;
+    transition:
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
   }
   .pages a:hover,
   .pages a:focus-visible {
     box-shadow: var(--shadow-hover);
+    border-color: var(--border-strong);
   }
-  .pages span {
-    color: var(--accent);
+  .pages__icons {
+    position: absolute;
+    inset: 0.4rem;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    place-items: center;
+  }
+  .pages__icons svg {
+    width: 22px;
+    height: 22px;
+    opacity: 0;
+    transform: scale(0.3);
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease;
+  }
+  .pages a:hover svg,
+  .pages a:focus-visible svg {
+    opacity: 0.85;
+    transform: rotate(var(--tilt));
+    transition-delay: var(--wait);
+  }
+  .pages__label {
+    position: relative;
+    font-size: 1.2rem;
+    font-weight: 500;
   }
   @media (max-width: 600px) {
     .pages ul {
       grid-template-columns: 1fr 1fr;
+    }
+    .pages__icons svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pages a svg {
+      transition-delay: 0s !important;
     }
   }
 </style>

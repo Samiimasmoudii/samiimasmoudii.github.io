@@ -22,8 +22,8 @@ export const site: Site = {
   tagline: 'I build data platforms and AI tooling, from the pipeline to the interface people actually use.',
   location: 'Tunisia · Remote',
   bio: [
-    "I'm Sami, a software engineer who builds data platforms and AI tooling. Right now I'm at Stackdrop, working with Wayve on workforce and fleet systems and shipping data products for clients across the stack.",
-    'I move fast, learn constantly, and like bridging the gap between hard technical problems and things people can actually use.',
+    "I'm Sami, a software engineer who builds data platforms and AI tooling.",
+    'I move fast, learn constantly, and like bridging the gap between hard technical problems and things people can actually use.\nReady to build your next idea?',
   ],
   email: 'samiimasmoudii2@gmail.com',
   github: 'https://github.com/samiimasmoudii',

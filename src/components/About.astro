@@ -1,6 +1,6 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import Film from './Film.astro';
+import Game from './Game.astro';
 import { Picture } from 'astro:assets';
 import { site } from '../data/site';
 import portrait from '../assets/portrait.jpg';
@@ -40,7 +40,7 @@ import portrait from '../assets/portrait.jpg';
       </figure>
     </div>
 
-    <Film />
+    <Game />
   </div>
 </section>
 
@@ -61,6 +61,7 @@ import portrait from '../assets/portrait.jpg';
     line-height: 1.5;
     color: var(--text);
     margin-bottom: 1.25rem;
+    white-space: pre-line;
   }
   .about__text p:not(:first-child) {
     font-family: var(--font-body);

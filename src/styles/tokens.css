@@ -13,7 +13,8 @@
   --border: rgba(236, 231, 220, 0.1);
   --border-strong: rgba(236, 231, 220, 0.18);
 
-  /* Type families — mono carries headings too; this is a terminal, not a brochure */
+  /* Type families — mono carries headings too; pixels are for the game only */
+  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
   --font-display: 'Space Mono', ui-monospace, 'SFMono-Regular', monospace;
   --font-body: 'Public Sans', system-ui, sans-serif;
   --font-lead: 'Bricolage Grotesque', var(--font-body);
