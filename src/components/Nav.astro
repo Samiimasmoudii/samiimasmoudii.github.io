@@ -2,22 +2,23 @@
 import { site } from '../data/site';
 
 const links = [
-  { href: '#about', label: 'About' },
-  { href: '#work', label: 'Work' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#about', label: 'About' },
+  { href: '/work/', label: 'Work' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/blogs/', label: 'Blogs' },
+  { href: '/contact/', label: 'Contact' },
 ];
+const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);
 ---
 
 <header class="nav" id="nav" data-nav>
   <div class="nav__inner container">
-    <a class="nav__brand" href="#top" aria-label={`${site.name} — home`}>
+    <a class="nav__brand" href="/" aria-label={`${site.name} — home`}>
       <span class="nav__name">SAM</span>
     </a>
 
     <nav class="nav__links" aria-label="Primary">
-      {links.map((l) => <a href={l.href} data-nav-link>{l.label}</a>)}
+      {links.map((l) => <a href={l.href} aria-current={current(l.href)} data-nav-link>{l.label}</a>)}
     </nav>
 
     <div class="nav__actions">
@@ -36,7 +37,7 @@ const links = [
   </div>
 
   <div class="nav__menu" id="nav-menu" data-nav-menu hidden>
-    {links.map((l) => <a href={l.href} data-nav-link>{l.label}</a>)}
+    {links.map((l) => <a href={l.href} aria-current={current(l.href)} data-nav-link>{l.label}</a>)}
     <a class="btn" href={site.cvPath} download>Download CV</a>
   </div>
 </header>
@@ -83,8 +84,14 @@ const links = [
     position: relative;
     transition: color 0.2s ease;
   }
-  .nav__links a:hover {
+  .nav__links a:hover,
+  .nav__links a[aria-current] {
     color: var(--text);
+  }
+  .nav__links a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 6px;
   }
   .nav__actions {
     display: flex;

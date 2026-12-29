@@ -29,6 +29,7 @@ All copy lives in typed data files — no need to touch markup:
 | `src/data/site.ts` | Name, title, tagline, bio, email, links, languages |
 | `src/data/experience.ts` | Roles (company, dates, bullets, stack) |
 | `src/data/projects.ts` | Projects (summary, tech, optional link) |
+| `src/data/blogs.ts` | Blog posts and write-ups, same fields |
 | `src/data/skills.ts` | Skill groups |
 | `src/data/recognition.ts` | Awards & leadership |
 

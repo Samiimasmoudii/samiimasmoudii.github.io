@@ -20,15 +20,7 @@ export const projects: Project[] = [
     summary:
       'A local, fully free tool that aggregates live job postings from public ATS APIs (Greenhouse, Lever, Ashby, SmartRecruiters), ranks them against your CV, and drafts tailored cover letters and CV bullets — using Claude Code in the terminal as the AI engine, with no API keys or paid services. Assisted-apply, not auto-apply.',
     tech: ['Python', 'SQLite', 'Claude Code', 'JavaScript'],
-    link: 'https://github.com/Samiimasmoudii/job-cache',
-  },
-  {
-    name: 'EdTech Fraud Risk-Scoring System',
-    period: '2026',
-    summary:
-      'A daily risk-scoring engine that replaced manual, disconnected fraud review for an edtech platform — correlating signals from billing, payments, fraud-detection, and ticketing systems across ~10,000 accounts into a ranked, explainable risk list, with admin-tunable weighting and a simulation mode, on an ETL pipeline feeding analyst and admin dashboards. (Engineering write-up.)',
-    tech: ['Retool', 'ETL', 'Amazon Redshift', 'Stripe', 'Chargebee', 'SIFT'],
-    link: 'https://stackdrop.co/engineeringnotes/edtech-platform-fraud-risk-scoring-system',
+    link: 'https://github.com/Samiimasmoudii/job-cache-oss',
   },
     {
     name: 'Flaky-Test Auto-Repair (Research)',

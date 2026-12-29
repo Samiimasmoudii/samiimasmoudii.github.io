@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 
 // Content gate: assert required strings are present in the built HTML.
 // This list grows as sections land. Strings are verbatim from the built site.
-const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+const PAGES = ['', 'work/', 'projects/', 'blogs/', 'contact/'];
+const html = PAGES.map((p) => readFileSync(new URL(`../dist/${p}index.html`, import.meta.url), 'utf8')).join('');
 
 const REQUIRED = [
   'Sami Masmoudi',
@@ -36,4 +37,11 @@ if (missing.length) {
   console.error('check-build FAIL — missing:', missing);
   process.exit(1);
 }
-console.log(`check-build OK — ${REQUIRED.length} assertions passed`);
+
+// The story page is built and linked from the Blogs section.
+const story = readFileSync(new URL('../dist/blogs/build-with-a-spine/index.html', import.meta.url), 'utf8');
+if (!html.includes('href="/blogs/build-with-a-spine/"') || !story.includes('The final pipeline') || story.includes('NOTE FOR THE WEBSITE DEVELOPER')) {
+  console.error('check-build FAIL — story page');
+  process.exit(1);
+}
+console.log(`check-build OK — ${REQUIRED.length} assertions passed, story page present`);

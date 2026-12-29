@@ -1,0 +1,197 @@
+---
+// The About game: help a small team, one person at a time.
+---
+
+<figure class="game" aria-labelledby="game-title">
+  <h3 class="game__title" id="game-title">Help the team</h3>
+  <div class="game__frame" tabindex="0" role="application" aria-label="Pixel game. Walk with the left and right arrow keys, press Space to help.">
+    <div class="game__hud">
+      <span class="game__goal" aria-live="polite">3 to help.</span>
+      <span class="game__score">XP <b class="game__xp-now">0</b> / 30</span>
+    </div>
+    <div class="game__stage">
+      <canvas
+        role="img"
+        aria-label="A hero walks past a database to a developer with a bug, a builder with two bricks and a CEO with a dark dashboard."
+      ></canvas>
+      <div class="game__layer" aria-live="polite"></div>
+    </div>
+    <div class="game__keys">
+      <button type="button" data-key="ArrowLeft" aria-label="Walk left">&#9664;</button>
+      <button type="button" data-key=" ">SPACE</button>
+      <button type="button" data-key="ArrowRight" aria-label="Walk right">&#9654;</button>
+    </div>
+  </div>
+  <figcaption class="game__help"></figcaption>
+</figure>
+
+<script>
+  const game = document.querySelector<HTMLElement>('.game');
+  // The code is only fetched once the section is close.
+  if (game) {
+    const near = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        const { startGame } = await import('../scripts/game/game.js');
+        startGame(game);
+      },
+      { rootMargin: '600px' },
+    );
+    near.observe(game);
+  }
+</script>
+
+<!-- global: the speech bubbles are made by the script -->
+<style is:global>
+  .game {
+    margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+    text-align: center;
+  }
+  .game__title {
+    font-size: var(--step-2);
+    margin-bottom: 0.75rem;
+  }
+  .game__frame {
+    font-family: var(--font-pixel);
+    border-radius: var(--radius);
+  }
+  .game__hud {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+  }
+  .game__score b {
+    color: var(--accent);
+  }
+  .game__stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    min-height: 208px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .game__stage canvas {
+    display: block;
+    image-rendering: pixelated;
+  }
+  .game__say {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background: #f1ece2;
+    color: #16120e;
+    border: 3px solid #16120e;
+    box-shadow: 0 0 0 3px #f1ece2;
+    padding: 3px 8px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .game__say[hidden] {
+    display: none;
+  }
+  .game__say::after {
+    content: '';
+    position: absolute;
+    left: var(--tail, 50%);
+    bottom: -12px;
+    width: 9px;
+    height: 9px;
+    margin-left: -4px;
+    background: #16120e;
+  }
+  .game__say.is-hero {
+    background: #2f6f68;
+    color: #fff;
+    box-shadow: 0 0 0 3px #2f6f68;
+  }
+  .game__say small {
+    display: block;
+    font-size: 0.78rem;
+    opacity: 0.75;
+  }
+  .game__say button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 2px 6px;
+    cursor: pointer;
+  }
+  .game__say button[aria-current='true'] {
+    background: #16120e;
+    color: #ffe0a8;
+  }
+  .game__say.is-dialog {
+    top: auto !important;
+    bottom: 6px;
+    transform: translateX(-50%);
+  }
+  .game__say.is-banner {
+    top: 8px !important;
+    transform: translateX(-50%);
+  }
+  .game__say.is-dialog::after,
+  .game__say.is-banner::after {
+    display: none;
+  }
+  .game__xp {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    color: var(--accent);
+    font-size: 1.2rem;
+    text-shadow: 2px 2px 0 #16120e;
+    pointer-events: none;
+    animation: game-xp 1.4s ease-out forwards;
+  }
+  @keyframes game-xp {
+    60% {
+      opacity: 1;
+    }
+    to {
+      margin-top: -46px;
+      opacity: 0;
+    }
+  }
+  .game__keys {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .game__keys button {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    min-width: 2.4rem;
+    padding: 0.2rem 0.6rem;
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+  }
+  .game__keys button:hover,
+  .game__keys button:active {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .game__help {
+    margin-top: 0.5rem;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+  /* a fingertip needs a little more */
+  @media (pointer: coarse) {
+    .game__keys button {
+      min-width: 3.4rem;
+      padding: 0.45rem 0.8rem;
+    }
+  }
+</style>

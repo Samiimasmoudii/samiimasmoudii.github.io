@@ -1,15 +1,16 @@
 ---
 interface Props {
-  index: string;
+  /** The page's main heading is level 1. */
+  level?: 1 | 2;
   title: string;
   id: string;
 }
-const { index, title, id } = Astro.props;
+const { level = 2, title, id } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
 ---
 
 <div class="section-heading" data-reveal>
-  <span class="section-heading__index">{index}</span>
-  <h2 id={id} class="section-heading__title">{title}</h2>
+  <Tag id={id} class="section-heading__title">{title}</Tag>
   <span class="section-heading__rule" aria-hidden="true"></span>
 </div>
 
@@ -19,12 +20,6 @@ const { index, title, id } = Astro.props;
     align-items: center;
     gap: 1rem;
     margin-bottom: 3rem;
-  }
-  .section-heading__index {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--accent);
-    letter-spacing: 0.1em;
   }
   .section-heading__title {
     font-size: var(--step-2);

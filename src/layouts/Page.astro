@@ -1,0 +1,31 @@
+---
+import Base from './Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<Base title={`${title} — Sami Masmoudi`} description={description}>
+  <Nav />
+  <main id="main" class="page">
+    <slot />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .page {
+    padding-top: 68px; /* the fixed menu */
+    min-height: 80svh;
+  }
+</style>
+
+<script>
+  import { initReveals } from '../scripts/reveal';
+  initReveals();
+</script>

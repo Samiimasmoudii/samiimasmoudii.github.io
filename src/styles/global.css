@@ -1,5 +1,8 @@
 @import '@fontsource/public-sans/400.css';
 @import '@fontsource/public-sans/500.css';
+@import '@fontsource/bricolage-grotesque/400.css';
+@import '@fontsource/pixelify-sans/400.css';
+@import '@fontsource/pixelify-sans/700.css';
 @import '@fontsource/space-mono/400.css';
 @import '@fontsource/space-mono/700.css';
 @import './tokens.css';
@@ -107,10 +110,6 @@ img {
   border-radius: 4px;
   padding: 0.32rem 0.66rem;
   white-space: nowrap;
-}
-.chip::before {
-  content: '#';
-  opacity: 0.55;
 }
 
 /* Buttons — shared across nav, hero, contact */
