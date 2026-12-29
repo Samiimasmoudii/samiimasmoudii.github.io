@@ -7,7 +7,7 @@
     <canvas
       class="film__canvas"
       role="img"
-      aria-label="Animated story: water carries energy from a tower through a generator to a team with a burst pipe, which Sami fixes. Sami turns a colleague's many ideas into one answer, wakes a factory and builds a CEO a dashboard. One button, and energy flows between everyone."
+      aria-label="Animated story in toy figures: a light leaves a database and powers a generator. A line breaks at a developer's desk and Sami fixes it. Sami turns a colleague's many ideas into one plan, a factory starts, and a CEO with a new dashboard presses a button that connects everyone."
     ></canvas>
   </div>
   <p class="film__caption" aria-hidden="true"></p>
@@ -22,29 +22,27 @@
     const caption = root.querySelector<HTMLElement>('.film__caption')!;
     const toggle = root.querySelector<HTMLButtonElement>('.film__toggle')!;
     const { createFilm, captionAt, STORY, STILL } = await import('../scripts/film/film.js');
-    const page = getComputedStyle(root.closest('section') ?? document.body).backgroundColor;
-
     let view: ReturnType<typeof createFilm>;
     try {
-      view = createFilm(canvas, page);
+      view = createFilm(canvas);
     } catch {
       root.hidden = true; // no WebGL
       return;
     }
 
-    // length of one loop in seconds; ?seconds=18 tries another pace
-    const SECONDS = Number(new URLSearchParams(location.search).get('seconds')) || 10;
+    // length of one loop in seconds; ?seconds=30 tries another pace
+    const SECONDS = Number(new URLSearchParams(location.search).get('seconds')) || STORY;
     let time = 0;
     let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let visible = true;
     let frame = 0;
     let last = 0;
-    let slow = 0; // seconds spent on the first 60 frames
-    let counted = 0;
     if (paused) time = STILL;
 
     const draw = () => {
       const t = view.draw(time);
+      // fade over the point where the loop starts again
+      canvas.style.opacity = paused ? '1' : String(Math.min(1, t / 0.6, (STORY - t) / 0.6));
       const text = captionAt(t);
       if (caption.textContent !== text) caption.textContent = text;
     };
@@ -52,11 +50,6 @@
       if (last) {
         const seconds = Math.min(0.1, (now - last) / 1000);
         time = (time + (seconds * STORY) / SECONDS) % STORY;
-        // under 30 frames a second: draw it lighter
-        if (counted < 60) {
-          slow += seconds;
-          if (++counted === 60 && slow > 2) view.lighten();
-        }
       }
       last = now;
       draw();
@@ -102,23 +95,13 @@
 
 <style>
   .film {
-    position: relative;
-    /* full width of the window, whatever the text column is */
-    width: 100vw;
-    margin: clamp(1.5rem, 4vw, 3rem) 0 -2.5rem calc(50% - 50vw);
-    /* a warm dusk behind the city that dies away into the page */
-    background: radial-gradient(55% 42% at 50% 46%, rgba(255, 146, 82, 0.13), transparent 100%);
+    margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+    text-align: center;
   }
   .film__stage {
-    height: clamp(380px, 46vw, 680px);
-    -webkit-mask-image:
-      linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-      linear-gradient(to bottom, transparent, #000 16%, #000 76%, transparent);
-    mask-image:
-      linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
-      linear-gradient(to bottom, transparent, #000 16%, #000 76%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+    aspect-ratio: 3.25;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   }
   .film__canvas {
     display: block;
@@ -126,19 +109,12 @@
     height: 100%;
   }
   .film__caption {
-    position: absolute;
-    inset: auto 1rem 0.5rem;
     min-height: 1.5em;
-    text-align: center;
+    margin: 0.5rem 0;
     font-family: var(--font-lead);
-    font-size: var(--step-1);
     color: var(--text);
-    text-shadow: 0 1px 8px var(--surface);
   }
   .film__toggle {
-    position: absolute;
-    right: var(--gutter);
-    bottom: 0;
     font: inherit;
     font-size: 0.8rem;
     color: var(--text-muted);
@@ -153,11 +129,7 @@
   }
   @media (max-width: 600px) {
     .film__stage {
-      height: 108vw;
-    }
-    .film__caption {
-      bottom: 2rem;
-      font-size: var(--step-0);
+      aspect-ratio: 1.15;
     }
   }
 </style>
