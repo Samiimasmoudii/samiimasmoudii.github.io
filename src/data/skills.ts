@@ -6,7 +6,7 @@ export interface SkillGroup {
 export const skills: SkillGroup[] = [
   {
     group: 'Programming',
-    items: ['JavaScript', 'React', 'Python', 'Java', 'PHP', 'SQL', 'Bash'],
+    items: ['JavaScript', 'TypeScript', 'React', 'Node.js', 'Python', 'Java', 'PHP', 'SQL', 'PostgreSQL', 'REST APIs', 'Bash'],
   },
   {
     group: 'AI & Data',

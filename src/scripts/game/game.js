@@ -441,9 +441,9 @@ const tag = () => {
 };
 
 // ---------------------------------------------------------- words on screen (real text, so it stays sharp)
-let scale = 4, view = 264;
+let scale = 4, view = 264, room = 0; // room: the stage's width, read on resize
 function place(e, x, y) {
-  const left = (stage.clientWidth - view * scale) / 2;
+  const left = (room - view * scale) / 2;
   e.style.left = left + (x - cam) * scale + 'px';
   e.style.top = (y - TOP) * scale + 'px';
 }
@@ -451,14 +451,16 @@ const made = new Map();
 function say(id, x, y, html, cls = '') {
   let e = made.get(id);
   if (!e) { e = document.createElement('div'); e.dataset.id = id; layer.appendChild(e); made.set(id, e); }
+  const fresh_ = e.dataset.html !== html || e.hidden;
   if (e.dataset.html !== html) { e.innerHTML = html; e.dataset.html = html; }
   e.className = 'game__say ' + cls; e.hidden = false; e.seen = true;
   place(e, x, y);
   // keep it on screen, with the tail still pointing at the speaker
-  const half = e.offsetWidth / 2 + 6, at = parseFloat(e.style.left);
-  const held = Math.min(stage.clientWidth - half, Math.max(half, at));
+  if (fresh_ || !e.wide) e.wide = e.offsetWidth;
+  const half = e.wide / 2 + 6, at = parseFloat(e.style.left);
+  const held = Math.min(room - half, Math.max(half, at));
   e.style.left = held + 'px';
-  e.style.setProperty('--tail', Math.min(92, Math.max(8, 50 + (at - held) / e.offsetWidth * 100)) + '%');
+  e.style.setProperty('--tail', Math.min(92, Math.max(8, 50 + (at - held) / e.wide * 100)) + '%');
 }
 const hint = (text) => `<small>${text}</small>`;
 function words() {
@@ -559,6 +561,8 @@ for (const b of root.querySelectorAll('.game__keys button')) {
 }
 function resize() {
   const css = stage.clientWidth, dpr = window.devicePixelRatio || 1;
+  room = css;
+  for (const e of made.values()) e.wide = 0;
   const k = css < 600 ? Math.round(2 * dpr) : Math.max(1, Math.round(css * dpr / 340)); // screen pixels per art pixel
   view = Math.min(W, Math.floor(css * dpr / k));
   scale = k / dpr;
